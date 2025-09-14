@@ -1,0 +1,27 @@
+[build-system]
+requires = ["maturin>=1.0,<2.0", "polars>=1.3.0"]
+build-backend = "maturin"
+
+[project]
+name = "polars-tk"
+description = "Polars plugin for tokenizing text"
+readme = "README.md"
+authors = [
+    { name = "diegoglozano", email = "dgl_1096@hotmail.com" }
+]
+dynamic = ["version"]
+requires-python = ">=3.10"
+dependencies = [
+    "maturin>=1.9.4",
+    "polars>=1.33.1",
+]
+
+[tool.maturin]
+module-name = "polars_tk._internal"
+binding = "pyo3"
+features = ["pyo3/extension-module"]
+
+[dependency-groups]
+dev = [
+    "tiktoken>=0.11.0",
+]
